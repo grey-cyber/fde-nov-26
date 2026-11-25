@@ -76,6 +76,9 @@ def run_self_checks():
     closed = {"order_status": "DELIVERED", "promised_date": "2025-03-06"}
     late = {"order_status": "SHIPPED", "promised_date": "2025-03-07"}
     early = {"order_status": "SHIPPED", "promised_date": "2025-03-12"}
+    assert needs_attention(closed, BATCH_DATE) == (False, "CLOSED")
+    assert needs_attention(late, BATCH_DATE) == (True, "OVERDUE_NOT_CLOSED")
+    assert needs_attention(early, BATCH_DATE) == (False, "ON_TIME")
     print("All rule checks passed")
  
 def main():
@@ -83,13 +86,6 @@ def main():
     notes = load_notes(DATA_DIR / "notes.json")
  
     notes_by_case = {}
-    """
-        "C-1002" -> {
-                        "note_id": "N-01",
-                        "case_id": "C-1002",
-                        "text": "Held at depot awaiting address confirmation"
-                    },
-    """
     for note in notes:
         notes_by_case[note["case_id"]] = note
  
@@ -100,7 +96,8 @@ def main():
         results.append(build_result(case, note, BATCH_DATE))
         case_ids.append(case["case_id"])
  
-    
+    assert len(results) == len(cases)
+    assert len(set(case_ids)) == len(case_ids)
  
     OUTPUT_DIR.mkdir(exist_ok=True)
     with open(OUTPUT_DIR / "attention_report.json", "w", encoding="utf-8") as f:
@@ -116,3 +113,29 @@ def main():
 
 run_self_checks()
 main()
+
+
+
+"""
+meridian-workbench/
+        src/
+            /meridian_workbench/
+        output/
+        config/
+        data/
+            .csv
+            .json
+        tests/
+
+
+
+
+
+
+
+
+
+
+
+
+"""
