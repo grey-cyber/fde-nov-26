@@ -10,6 +10,8 @@ BATCH_DATE = date(2025, 3, 10)
 CLOSED_STATUSES = {"DELIVERED", "CANCELLED"}
  
  
+ # the below codes you can see in loaders.py, pipeline.py, results.py, rules.py
+ 
 def load_cases(path):
     with open(path, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))

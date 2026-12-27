@@ -171,7 +171,7 @@ CLOSED_STATUS = {"DELIVERED", "CANCELLED"}
 
 def days_overdue(promised_date_text, as_of):
     promised = date.fromisoformat(promised_date_text)
-    return (as_of-promised).days
+    return (as_of - promised).days #subtracting 2 variables
 
 
 results =[]
