@@ -36,13 +36,13 @@
       "abstain_reason": null,
       "warnings": [],
       "meta": {
-        "mode": "recorded",
+        "mode": "recorded_fallback",
         "model": "recorded",
         "prompt_version": "v2",
         "input_tokens": 0,
         "output_tokens": 0,
         "finish_reason": "recorded",
-        "fallback_reason": null
+        "fallback_reason": "MERIDIAN_LLM_API_KEY is not set"
       }
     }
   },
@@ -97,13 +97,13 @@
       "abstain_reason": "The note refers to an earlier message and says nothing about the issue.",
       "warnings": [],
       "meta": {
-        "mode": "recorded",
+        "mode": "recorded_fallback",
         "model": "recorded",
         "prompt_version": "v2",
         "input_tokens": 0,
         "output_tokens": 0,
         "finish_reason": "recorded",
-        "fallback_reason": null
+        "fallback_reason": "MERIDIAN_LLM_API_KEY is not set"
       }
     }
   },
@@ -130,13 +130,13 @@
       "abstain_reason": null,
       "warnings": [],
       "meta": {
-        "mode": "recorded",
+        "mode": "recorded_fallback",
         "model": "recorded",
         "prompt_version": "v2",
         "input_tokens": 0,
         "output_tokens": 0,
         "finish_reason": "recorded",
-        "fallback_reason": null
+        "fallback_reason": "MERIDIAN_LLM_API_KEY is not set"
       }
     }
   },
