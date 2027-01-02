@@ -105,7 +105,7 @@ require an API key.
 | `pyproject.toml` | Build metadata, dependencies, and Ruff, mypy, and pytest configuration. |
 | `requirements.txt` | Pip requirements-file entry point; installs this project and its pinned runtime and development dependencies. |
 | `.env.example` | Safe template showing optional environment overrides; copy to `.env` for local secrets/settings. |
-| `.gitignore` | Ignores the local `.env` file. |
+| [Repository `.gitignore`](../.gitignore) | Keeps untracked local `.env` files, virtual environments, Python caches, and build artifacts out of Git. |
 | `.DS_Store` | macOS Finder folder metadata; not used by the application. |
 | `.vscode/settings.json` | VS Code setting to load environment variables from an env file in the terminal. |
 
